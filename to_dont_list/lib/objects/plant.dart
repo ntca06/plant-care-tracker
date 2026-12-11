@@ -52,7 +52,7 @@ class Plant {
     } else if (days == 0) {
       return "Water today!";
     } else {
-      return "water in $days ${days == 1 ? 'day' : 'days'}";
+      return "Water in $days ${days == 1 ? 'day' : 'days'}";
     }
   }
 }
