@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 typedef ToDoListAddedCallback = Function(
-    String value, TextEditingController textConroller);
+    //String value, TextEditingController textConroller);
+    String value, int days, TextEditingController textConroller);
 
 class ToDoDialog extends StatefulWidget {
   const ToDoDialog({
@@ -24,19 +25,51 @@ class _ToDoDialogState extends State<ToDoDialog> {
       textStyle: const TextStyle(fontSize: 20), backgroundColor: Colors.red);
 
   String valueText = "";
+  int days = 7;
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Item To Add'),
-      content: TextField(
-        onChanged: (value) {
-          setState(() {
-            valueText = value;
-          });
-        },
-        controller: _inputController,
-        decoration: const InputDecoration(hintText: "type something here"),
+      //title: const Text('Item To Add'),
+      //content: TextField(
+        //onChanged: (value) {
+          //setState(() {
+            //valueText = value;
+          //});
+        //},
+        //controller: _inputController,
+        //decoration: const InputDecoration(hintText: "type something here"),
+      title: const Text('Plant to Add'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            onChanged: (value) {
+              setState(() {
+                valueText = value;
+              });
+            },
+            controller: _inputController,
+            decoration: const InputDecoration(hintText: "plant name"),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                key: const Key("DaysMinusButton"),
+                icon: const Icon(Icons.remove),
+                onPressed: days > 1
+                    ? () {
+                        setState(() {
+                          days--;
+                        });
+                      }
+                    : null,
+              ),
+            ],
+          ),
+        ],
       ),
       actions: <Widget>[
         ValueListenableBuilder<TextEditingValue>(
@@ -45,10 +78,13 @@ class _ToDoDialogState extends State<ToDoDialog> {
             return ElevatedButton(
               key: const Key("OKButton"),
               style: yesStyle,
-              onPressed: value.text.isNotEmpty
+              //onPressed: value.text.isNotEmpty
+              onPressed: value.text.trim().isNotEmpty
                   ? () {
                       setState(() {
-                        widget.onListAdded(valueText, _inputController);
+                        //widget.onListAdded(valueText, _inputController);
+                        widget.onListAdded(
+                            valueText.trim(), days, _inputController);
                         Navigator.pop(context);
                       });
                   }
