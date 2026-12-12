@@ -34,7 +34,9 @@ class PlantSummary extends StatelessWidget {
           Expanded(
             child: Text(
               _message(),
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
             ),
           ),
           ElevatedButton(
