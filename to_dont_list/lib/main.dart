@@ -5,6 +5,7 @@ import 'package:to_dont_list/widgets/to_do_items.dart';
 import 'package:to_dont_list/widgets/to_do_dialog.dart';
 import 'package:to_dont_list/objects/plant.dart';
 import 'package:to_dont_list/widgets/plant_summary.dart';
+import 'package:to_dont_list/theme.dart';
 
 class ToDoList extends StatefulWidget {
   //const ToDoList({super.key});
@@ -168,9 +169,10 @@ class _ToDoListState extends State<ToDoList> {
 }
 
 void main() {
-  runApp(const MaterialApp(
+  runApp(MaterialApp(
     //title: 'To Do List',
     title: 'Plant Care Tracker',
+    theme: plantTheme,
     home: ToDoList(),
   ));
 }
