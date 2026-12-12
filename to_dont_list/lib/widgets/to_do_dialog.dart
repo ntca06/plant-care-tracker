@@ -67,6 +67,18 @@ class _ToDoDialogState extends State<ToDoDialog> {
                       }
                     : null,
               ),
+              Text("Water every $days ${days == 1 ? 'day' : 'days'}"),
+              IconButton(
+                key: const Key("DaysPlusButton"),
+                icon: const Icon(Icons.add),
+                onPressed: days < 30
+                    ? () {
+                        setState(() {
+                          days++;
+                        });
+                    }
+                  : null,
+                ),
             ],
           ),
         ],
